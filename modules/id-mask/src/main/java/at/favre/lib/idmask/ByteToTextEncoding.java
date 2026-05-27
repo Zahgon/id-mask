@@ -1,7 +1,6 @@
 package at.favre.lib.idmask;
 
 import at.favre.lib.bytes.Bytes;
-
 import java.util.Objects;
 import java.util.regex.Pattern;
 
@@ -33,14 +32,15 @@ public interface ByteToTextEncoding {
      * Example: <code>1oRwxy-z15R1tQ8oYQxq4tYfGTwa</code>
      */
     final class Base64Url implements ByteToTextEncoding {
+
         @Override
         public String encode(byte[] bytes) {
-            return Bytes.wrap(bytes).encodeBase64(true, false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] decode(CharSequence encoded) {
-            return Bytes.parseBase64(encoded).array();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -48,6 +48,7 @@ public interface ByteToTextEncoding {
      * Base encoding with alphabet of length 2^x (16, 32, 64, etc.)
      */
     class BaseMod8Encoding implements ByteToTextEncoding {
+
         private final BaseEncoding encoding;
 
         public BaseMod8Encoding(char[] alphabet, Character paddingChar) {
@@ -60,12 +61,12 @@ public interface ByteToTextEncoding {
 
         @Override
         public String encode(byte[] bytes) {
-            return encoding.encode(bytes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] decode(CharSequence encoded) {
-            return encoding.decode(encoded);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -76,6 +77,7 @@ public interface ByteToTextEncoding {
      * Example: <code>jKVJx8yQPP8wkBNQhZBkJr6vKhwH</code>
      */
     class CleanBase32Encoding extends BaseMod8Encoding {
+
         public CleanBase32Encoding() {
             super("bghjkmnprvwxyzBGHJKMNPQRVWXYZ689".toCharArray(), null);
         }
@@ -87,6 +89,7 @@ public interface ByteToTextEncoding {
      * Example: <code>36YV2BTECHOTDTU4I23VND46HVXQ</code>
      */
     class Base32Rfc4648 extends BaseMod8Encoding {
+
         public Base32Rfc4648() {
             super("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".toCharArray(), null);
         }
@@ -100,14 +103,15 @@ public interface ByteToTextEncoding {
      * Example: <code>b6f3044af5d8c14f447e5ae7f30d9d3a3c</code>
      */
     final class Base16 implements ByteToTextEncoding {
+
         @Override
         public String encode(byte[] bytes) {
-            return Bytes.wrap(bytes).encodeHex();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] decode(CharSequence encoded) {
-            return Bytes.parseHex(encoded).array();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -125,11 +129,15 @@ public interface ByteToTextEncoding {
      * <code>interval+2</code> to improve readability.
      */
     final class IdFormatter implements ByteToTextEncoding {
+
         private final ByteToTextEncoding byteToTextEncoding;
+
         private static final String SEPARATOR = "-";
+
         private static final int INTERVAL = 4;
 
         private final int currentInterval;
+
         private final String currentSeparator;
 
         /**
@@ -139,7 +147,7 @@ public interface ByteToTextEncoding {
          * @return formatted byteToTextEncoding
          */
         public static IdFormatter wrap(ByteToTextEncoding byteToTextEncoding) {
-            return new IdFormatter(byteToTextEncoding, INTERVAL, SEPARATOR);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -150,7 +158,7 @@ public interface ByteToTextEncoding {
          * @return formatted byteToTextEncoding
          */
         public static IdFormatter wrap(ByteToTextEncoding byteToTextEncoding, int interval) {
-            return new IdFormatter(byteToTextEncoding, interval, SEPARATOR);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -162,18 +170,16 @@ public interface ByteToTextEncoding {
          * @return formatted byteToTextEncoding
          */
         public static IdFormatter wrap(ByteToTextEncoding byteToTextEncoding, int interval, String separator) {
-            return new IdFormatter(byteToTextEncoding, interval, separator);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         IdFormatter(ByteToTextEncoding byteToTextEncoding, int currentInterval, String currentSeparator) {
             this.byteToTextEncoding = Objects.requireNonNull(byteToTextEncoding, "byteToTextEncoding");
             this.currentInterval = currentInterval;
             this.currentSeparator = Objects.requireNonNull(currentSeparator, "separator");
-
             if (currentInterval < 2) {
                 throw new IllegalArgumentException("interval must be at least 2");
             }
-
             if (currentSeparator.length() < 1 || currentSeparator.length() > 6) {
                 throw new IllegalArgumentException("separator must be between 1 and 6 chars long");
             }
@@ -181,12 +187,12 @@ public interface ByteToTextEncoding {
 
         @Override
         public String encode(byte[] bytes) {
-            return format(byteToTextEncoding.encode(bytes));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] decode(CharSequence encoded) {
-            return byteToTextEncoding.decode(encoded.toString().replaceAll(Pattern.quote(currentSeparator), ""));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private String format(String unformatted) {
@@ -194,8 +200,7 @@ public interface ByteToTextEncoding {
                 return unformatted;
             } else {
                 if (unformatted.contains(currentSeparator)) {
-                    throw new IllegalArgumentException("Current separator '" + currentSeparator +
-                            "' can be found in the encoding of the id '" + unformatted + "' - please choose different one.");
+                    throw new IllegalArgumentException("Current separator '" + currentSeparator + "' can be found in the encoding of the id '" + unformatted + "' - please choose different one.");
                 }
                 StringBuilder sb = new StringBuilder();
                 int remainingLength = unformatted.length();

@@ -1,10 +1,8 @@
 package at.favre.lib.idmask;
 
 import at.favre.lib.bytes.Bytes;
-
 import javax.crypto.SecretKey;
 import java.util.*;
-
 import static at.favre.lib.bytes.BytesValidators.*;
 import static at.favre.lib.idmask.IdMaskEngine.MAX_KEY_ID;
 
@@ -66,6 +64,7 @@ public interface KeyManager {
      */
     @SuppressWarnings("WeakerAccess")
     final class Factory {
+
         /**
          * If no explicit id is used, this is the used default key id
          */
@@ -84,7 +83,7 @@ public interface KeyManager {
          * @return manager
          */
         public static KeyManager with(IdSecretKey activeKey) {
-            return new KeyManager.Default(activeKey);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -97,7 +96,7 @@ public interface KeyManager {
          * @return manager
          */
         public static KeyManager with(int id, byte[] secretKey) {
-            return new KeyManager.Default(new IdSecretKey(id, secretKey));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -109,7 +108,7 @@ public interface KeyManager {
          * @return manager
          */
         public static KeyManager with(byte[] secretKey) {
-            return new KeyManager.Default(new IdSecretKey(DEFAULT_KEY_ID, secretKey));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -121,7 +120,7 @@ public interface KeyManager {
          * @return manager
          */
         public static KeyManager with(SecretKey secretAesKey) {
-            return with(secretAesKey.getEncoded());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -133,7 +132,7 @@ public interface KeyManager {
          * @return manager
          */
         public static KeyManager withKeyAndLegacyKeys(IdSecretKey activeKey, IdSecretKey... legacyKeys) {
-            return new KeyManager.Default(activeKey, Objects.requireNonNull(legacyKeys, "legacyKeys"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -142,7 +141,7 @@ public interface KeyManager {
          * @return manager
          */
         static KeyManager withRandom() {
-            return with(Bytes.random(16).array());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -150,7 +149,9 @@ public interface KeyManager {
      * Default implementation
      */
     final class Default implements KeyManager {
+
         private final Map<Integer, IdSecretKey> keys = new HashMap<>(3);
+
         private final int activeKeyId;
 
         Default(IdSecretKey activeKey, IdSecretKey... moreKeys) {
@@ -160,7 +161,6 @@ public interface KeyManager {
             if (moreKeys != null) {
                 list.addAll(Arrays.asList(moreKeys));
             }
-
             for (IdSecretKey idSecretKey : list) {
                 if (keys.containsKey(idSecretKey.keyId)) {
                     throw new IllegalArgumentException("key with id " + idSecretKey.keyId + " already added");
@@ -171,30 +171,27 @@ public interface KeyManager {
 
         @Override
         public IdSecretKey getById(int id) {
-            return keys.get(id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public IdSecretKey getActiveKey() {
-            return keys.get(getActiveKeyId());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getActiveKeyId() {
-            return activeKeyId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return keys.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void clear() {
-            for (IdSecretKey value : keys.values()) {
-                value.clear();
-            }
-            keys.clear();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -204,11 +201,13 @@ public interface KeyManager {
     final class CachedKdfConverter implements KeyManager {
 
         static KeyManager wrap(KeyManager keyManager, KdfConverter converter) {
-            return new CachedKdfConverter(keyManager, converter);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private final Map<Integer, byte[]> cache;
+
         private final KeyManager keyManager;
+
         private final KdfConverter converter;
 
         CachedKdfConverter(KeyManager keyManager, KdfConverter converter) {
@@ -219,41 +218,34 @@ public interface KeyManager {
 
         @Override
         public IdSecretKey getById(int id) {
-            if (!cache.containsKey(id)) {
-                final IdSecretKey k;
-                if ((k = keyManager.getById(id)) != null) {
-                    cache.put(id, converter.convert(k));
-                } else {
-                    return null;
-                }
-            }
-            return new IdSecretKey(id, cache.get(id));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public IdSecretKey getActiveKey() {
-            return getById(getActiveKeyId());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getActiveKeyId() {
-            return keyManager.getActiveKeyId();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return keyManager.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void clear() {
-            keyManager.clear();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Simple interface for deriving keys used in {@link CachedKdfConverter}.
          */
         public interface KdfConverter {
+
             byte[] convert(IdSecretKey idSecretKey);
         }
     }
@@ -264,7 +256,9 @@ public interface KeyManager {
      */
     @SuppressWarnings("WeakerAccess")
     final class IdSecretKey {
+
         private final int keyId;
+
         private final byte[] keyBytes;
 
         /**
@@ -278,16 +272,12 @@ public interface KeyManager {
          */
         public IdSecretKey(int keyId, byte[] keyBytes) {
             Bytes bytes = Bytes.wrap(keyBytes);
-            if (!bytes.validate(
-                    and(atLeast(MIN_KEY_LENGTH_BYTE), atMost(MAX_KEY_LENGTH_BYTE), notOnlyOf((byte) 0))
-            ) || bytes.entropy() < 2.5) {
+            if (!bytes.validate(and(atLeast(MIN_KEY_LENGTH_BYTE), atMost(MAX_KEY_LENGTH_BYTE), notOnlyOf((byte) 0))) || bytes.entropy() < 2.5) {
                 throw new IllegalArgumentException("key must be at least 8 byte, at most 64 byte and must not only contain zeros, also must have high entropy");
             }
-
             if (keyId < 0 || keyId > MAX_KEY_ID) {
                 throw new IllegalArgumentException("key id must be between 0 and " + MAX_KEY_ID);
             }
-
             this.keyId = keyId;
             this.keyBytes = keyBytes;
         }
@@ -298,7 +288,7 @@ public interface KeyManager {
          * @return id (0-15)
          */
         public int getKeyId() {
-            return keyId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -307,30 +297,24 @@ public interface KeyManager {
          * @return bytes
          */
         public byte[] getKeyBytes() {
-            return keyBytes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Clears key bytes (i.e. overwrites with random data)
          */
         public void clear() {
-            Bytes.wrap(keyBytes).mutable().secureWipe();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            IdSecretKey idSecretKey = (IdSecretKey) o;
-            return keyId == idSecretKey.keyId &&
-                    Arrays.equals(keyBytes, idSecretKey.keyBytes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int result = Objects.hash(keyId);
-            result = 31 * result + Arrays.hashCode(keyBytes);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

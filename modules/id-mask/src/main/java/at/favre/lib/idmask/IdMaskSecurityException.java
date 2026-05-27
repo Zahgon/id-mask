@@ -17,16 +17,14 @@ public class IdMaskSecurityException extends SecurityException {
          * if an incorrect secret key was used (often not possible to discern).
          */
         AUTH_TAG_DOES_NOT_MATCH_OR_INVALID_KEY,
-
         /**
          * The encoded engine id in the version byte is unknown.
          */
         UNKNOWN_ENGINE_ID,
-
         /**
          * The encoded key id in the version byte is unknown.
          */
-        UNKNOWN_KEY_ID,
+        UNKNOWN_KEY_ID
     }
 
     /**
@@ -50,11 +48,11 @@ public class IdMaskSecurityException extends SecurityException {
      * @return reason
      */
     public Reason getReason() {
-        return reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMessage() {
-        return "[" + reason + "] " + super.getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

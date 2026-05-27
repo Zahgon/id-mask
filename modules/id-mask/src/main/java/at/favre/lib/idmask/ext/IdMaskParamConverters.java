@@ -1,7 +1,6 @@
 package at.favre.lib.idmask.ext;
 
 import at.favre.lib.idmask.IdMask;
-
 import javax.ws.rs.ext.ParamConverter;
 import java.math.BigInteger;
 import java.util.Objects;
@@ -47,6 +46,7 @@ public final class IdMaskParamConverters {
      * ParamConverter for {@link MaskedLongId}
      */
     public static class IdMaskMaskedLongIdParamConverter extends BaseIdMaskParamConverter<Long, MaskedLongId> {
+
         /**
          * Create new instance
          *
@@ -58,12 +58,12 @@ public final class IdMaskParamConverters {
 
         @Override
         protected MaskedLongId _fromString(IdMask<Long> idMask, String s) {
-            return new MaskedLongId(idMask.unmask(s));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String _toString(IdMask<Long> idMask, MaskedLongId id) {
-            return idMask.mask(id.getId());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -71,6 +71,7 @@ public final class IdMaskParamConverters {
      * ParamConverter for {@link Long}
      */
     public static class IdMaskLongIdParamConverter extends BaseIdMaskParamConverter<Long, Long> {
+
         /**
          * Create new instance
          *
@@ -82,12 +83,12 @@ public final class IdMaskParamConverters {
 
         @Override
         protected Long _fromString(IdMask<Long> idMask, String s) {
-            return idMask.unmask(s);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String _toString(IdMask<Long> idMask, Long id) {
-            return idMask.mask(id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -95,6 +96,7 @@ public final class IdMaskParamConverters {
      * ParamConverter for {@link UUID}
      */
     public static class IdMaskUuidParamConverter extends BaseIdMaskParamConverter<UUID, UUID> {
+
         /**
          * Create new instance
          *
@@ -106,12 +108,12 @@ public final class IdMaskParamConverters {
 
         @Override
         protected UUID _fromString(IdMask<UUID> idMask, String s) {
-            return idMask.unmask(s);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String _toString(IdMask<UUID> idMask, UUID id) {
-            return idMask.mask(id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -119,6 +121,7 @@ public final class IdMaskParamConverters {
      * ParamConverter for {@link IdMaskBigIntegerParamConverter}
      */
     public static class IdMaskBigIntegerParamConverter extends BaseIdMaskParamConverter<BigInteger, BigInteger> {
+
         /**
          * Create new instance
          *
@@ -130,12 +133,12 @@ public final class IdMaskParamConverters {
 
         @Override
         protected BigInteger _fromString(IdMask<BigInteger> idMask, String s) {
-            return idMask.unmask(s);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String _toString(IdMask<BigInteger> idMask, BigInteger id) {
-            return idMask.mask(id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -155,20 +158,14 @@ public final class IdMaskParamConverters {
 
         @Override
         public P fromString(String s) {
-            if (s == null) {
-                return null;
-            }
-            return _fromString(idMask, s);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract P _fromString(IdMask<T> idMask, String s);
 
         @Override
         public String toString(P id) {
-            if (id == null) {
-                return null;
-            }
-            return _toString(idMask, id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract String _toString(IdMask<T> idMask, P id);
@@ -179,6 +176,7 @@ public final class IdMaskParamConverters {
      * innocent long type and a masked id. The internal value cannot be null.
      */
     public static final class MaskedLongId {
+
         private final long id;
 
         /**
@@ -196,27 +194,22 @@ public final class IdMaskParamConverters {
          * @return long
          */
         public long getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            MaskedLongId that = (MaskedLongId) o;
-            return id == that.id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "MaskedLongId{" +
-                    "id=" + id +
-                    '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

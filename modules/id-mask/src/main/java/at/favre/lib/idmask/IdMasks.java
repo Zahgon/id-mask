@@ -19,7 +19,7 @@ public final class IdMasks {
      * @return new instance
      */
     public static IdMask<Long> forLongIds(Config config) {
-        return new IdMask.LongIdMask(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,7 +29,7 @@ public final class IdMasks {
      * @return new instance
      */
     public static IdMask<LongTuple> forLongTuples(Config config) {
-        return new IdMask.LongIdTupleMask(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,7 +41,7 @@ public final class IdMasks {
      * @return new instance
      */
     public static IdMask<UUID> forUuids(Config config) {
-        return new IdMask.UuidMask(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +51,7 @@ public final class IdMasks {
      * @return new instance
      */
     public static IdMask<byte[]> for128bitNumbers(Config config) {
-        return new IdMask.ByteArray128bitMask(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,6 +61,6 @@ public final class IdMasks {
      * @return new instance
      */
     public static IdMask<BigInteger> forBigInteger(Config config) {
-        return new IdMask.BigIntegerIdMask(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

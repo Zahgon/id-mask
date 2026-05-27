@@ -45,8 +45,11 @@ public interface Cache {
      */
     @SuppressWarnings("WeakerAccess")
     final class SimpleLruMemCache implements Cache {
+
         private static final int CACHE_SIZE = 256;
+
         private final LruCache<CharSequence, String> lruCacheEncode;
+
         private final LruCache<CharSequence, byte[]> lruCacheDecode;
 
         public SimpleLruMemCache() {
@@ -60,24 +63,22 @@ public interface Cache {
 
         @Override
         public void cache(byte[] originalId, String encoded) {
-            lruCacheEncode.put(Bytes.wrap(originalId).hashSha256().encodeBase64(), encoded);
-            lruCacheDecode.put(encoded, originalId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getEncoded(byte[] originalId) {
-            return lruCacheEncode.get(Bytes.wrap(originalId).hashSha256().encodeBase64());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] getBytes(String encoded) {
-            return lruCacheDecode.get(encoded);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void clear() {
-            lruCacheDecode.clear();
-            lruCacheEncode.clear();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

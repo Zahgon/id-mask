@@ -2,7 +2,6 @@ package at.favre.lib.idmask;
 
 import at.favre.lib.bytes.Bytes;
 import at.favre.lib.hkdf.HKDF;
-
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 import javax.crypto.SecretKey;
@@ -43,27 +42,40 @@ public interface IdMaskEngine {
     /**
      * Internal maximal engine id used in version byte
      */
-    int MAX_ENGINE_ID = 0x0F; //4 bit or 0-15
+    //4 bit or 0-15
+    int MAX_ENGINE_ID = 0x0F;
 
     /**
      * Internal maximal key id used in version byte
      */
-    int MAX_KEY_ID = 0x0F; //4 bit or 0-15
+    //4 bit or 0-15
+    int MAX_KEY_ID = 0x0F;
 
     /**
      * Base implementation of the engine
      */
     abstract class BaseEngine {
+
         static int MAX_MASKED_ID_ENCODED_LENGTH = 768;
+
         static int MIN_MASKED_ID_ENCODED_LENGTH = 8;
+
         private ThreadLocal<Cipher> cipherWrapper = new ThreadLocal<>();
+
         final Provider provider;
+
         final SecureRandom secureRandom;
+
         final ByteToTextEncoding encoding;
+
         final HKDF hkdf;
+
         final KeyManager keyManager;
+
         final boolean randomizeIds;
+
         final boolean autoWipeMemory;
+
         final int supportedIdByteLength;
 
         BaseEngine(int supportedIdByteLength, KeyManager keyManager, Provider provider, SecureRandom secureRandom, ByteToTextEncoding encoding, boolean randomizeIds, boolean autoWipeMemory) {
@@ -72,9 +84,10 @@ public interface IdMaskEngine {
             this.secureRandom = Objects.requireNonNull(secureRandom, "secureRandom");
             this.encoding = Objects.requireNonNull(encoding, "encoding");
             this.keyManager = KeyManager.CachedKdfConverter.wrap(keyManager, new KeyManager.CachedKdfConverter.KdfConverter() {
+
                 @Override
                 public byte[] convert(KeyManager.IdSecretKey original) {
-                    return hkdf.extract(Bytes.from(original.getKeyId()).array(), original.getKeyBytes());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
             this.randomizeIds = randomizeIds;
@@ -103,7 +116,7 @@ public interface IdMaskEngine {
          * @return byte length
          */
         int getSupportedIdByteLength() {
-            return supportedIdByteLength;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -113,32 +126,11 @@ public interface IdMaskEngine {
          * @return entropy bytes
          */
         byte[] getEntropyBytes(int size) {
-            if (randomizeIds) {
-                byte[] rnd = new byte[size];
-                secureRandom.nextBytes(rnd);
-                return rnd;
-            } else {
-                return Bytes.allocate(size).array();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         synchronized Cipher getCipher() {
-            Cipher cipher = cipherWrapper.get();
-            if (cipher == null) {
-                try {
-                    if (provider != null) {
-                        cipher = Cipher.getInstance(getCipherAlgorithm(), provider);
-                    } else {
-                        cipher = Cipher.getInstance(getCipherAlgorithm());
-                    }
-                } catch (Exception e) {
-                    throw new IllegalStateException("could not get cipher instance", e);
-                }
-                cipherWrapper.set(cipher);
-                return cipherWrapper.get();
-            } else {
-                return cipher;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -148,9 +140,7 @@ public interface IdMaskEngine {
          * @throws IllegalArgumentException if input is not valid
          */
         void checkInput(CharSequence maskedId) {
-            if (Objects.requireNonNull(maskedId, "maskedId").length() > MAX_MASKED_ID_ENCODED_LENGTH || maskedId.length() < MIN_MASKED_ID_ENCODED_LENGTH) {
-                throw new IllegalArgumentException("encoded masked id too long or short, must be between " + MIN_MASKED_ID_ENCODED_LENGTH + " and " + MAX_MASKED_ID_ENCODED_LENGTH + " chars");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -161,32 +151,23 @@ public interface IdMaskEngine {
          * @return version byte
          */
         byte createVersionByte(byte keyId, byte[] cipherText) {
-            byte engineId = engineId();
-            if (keyId < 0 || keyId > MAX_KEY_ID || engineId < 0 || engineId > MAX_ENGINE_ID) {
-                throw new IllegalArgumentException("key and engine id must can only be 4 bit long");
-            }
-
-            return Bytes.from(keyId).leftShift(4).or(Bytes.from(engineId)).xor(Bytes.from(cipherText, 0, 1)).toByte();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         byte getKeyIdFromVersion(byte obfuscatedVersion, byte[] cipherText) {
-            return Bytes.from(obfuscatedVersion).xor(Bytes.from(cipherText, 0, 1)).rightShift(4).and(Bytes.from((byte) 0b00001111)).toByte();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         byte getEngineIdFromVersion(byte obfuscatedVersion, byte[] cipherText) {
-            return Bytes.from(obfuscatedVersion).xor(Bytes.from(cipherText, 0, 1)).and(Bytes.from((byte) 0b00001111)).toByte();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         byte[] getCurrentIdKey() {
-            return keyManager.getActiveKey().getKeyBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         byte[] getKeyForId(byte keyId) {
-            KeyManager.IdSecretKey key;
-            if ((key = keyManager.getById(keyId)) == null) {
-                return null;
-            }
-            return key.getKeyBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -197,18 +178,7 @@ public interface IdMaskEngine {
          * @return secret key to decode
          */
         byte[] checkAndGetCurrentKey(byte version, byte[] cipherText) {
-            byte versionEngineId = getEngineIdFromVersion(version, cipherText);
-            if (versionEngineId != engineId()) {
-                throw new IdMaskSecurityException("wrong idMask engine used according to version byte - expected '" + engineId() + "' got '" + versionEngineId + "'",
-                        IdMaskSecurityException.Reason.UNKNOWN_ENGINE_ID);
-            }
-            byte keyId = getKeyIdFromVersion(version, cipherText);
-            byte[] currentSecretKey = getKeyForId(keyId);
-
-            if (currentSecretKey == null) {
-                throw new IdMaskSecurityException("unknown key id '" + keyId + "'", IdMaskSecurityException.Reason.UNKNOWN_KEY_ID);
-            }
-            return currentSecretKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -265,7 +235,9 @@ public interface IdMaskEngine {
      */
     @SuppressWarnings("WeakerAccess")
     final class EightByteEncryptionEngine extends BaseEngine implements IdMaskEngine {
+
         private static final String ALGORITHM = "AES/ECB/NoPadding";
+
         private static final int ENGINE_ID = 0;
 
         EightByteEncryptionEngine(KeyManager keyManager) {
@@ -278,108 +250,22 @@ public interface IdMaskEngine {
 
         @Override
         public CharSequence mask(byte[] plainId) {
-            if (plainId.length != getSupportedIdByteLength()) {
-                throw new IllegalArgumentException("input must be 8 byte long");
-            }
-
-            byte[] random = null;
-            byte[] message = null;
-            byte[] cipherText = null;
-            try {
-                random = getEntropyBytes(getSupportedIdByteLength());
-                message = Bytes.wrap(random).append(plainId).array();
-                SecretKey secretKey = new SecretKeySpec(Bytes.from(getCurrentIdKey(), 0, 16).array(), "AES");
-
-                Cipher c = getCipher();
-                c.init(Cipher.ENCRYPT_MODE, secretKey);
-                cipherText = c.doFinal(message);
-
-                final ByteBuffer bb;
-                byte version = createVersionByte((byte) keyManager.getActiveKeyId(), cipherText);
-                if (randomizeIds) {
-                    bb = ByteBuffer.allocate(1 + random.length + cipherText.length);
-                    bb.put(version);
-                    bb.put(random);
-                    bb.put(cipherText);
-                } else {
-                    bb = ByteBuffer.allocate(1 + cipherText.length);
-                    bb.put(version);
-                    bb.put(cipherText);
-                }
-
-                try {
-                    return encoding.encode(bb.array());
-                } finally {
-                    Bytes.wrap(bb.array()).mutable().secureWipe();
-                }
-            } catch (Exception e) {
-                throw new IllegalStateException(e);
-            } finally {
-                if (autoWipeMemory) {
-                    Bytes.wrapNullSafe(random).mutable().secureWipe();
-                    Bytes.wrapNullSafe(message).mutable().secureWipe();
-                    Bytes.wrapNullSafe(cipherText).mutable().secureWipe();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] unmask(CharSequence maskedId) {
-            checkInput(maskedId);
-
-            ByteBuffer bb = ByteBuffer.wrap(encoding.decode(maskedId));
-
-            if (bb.remaining() != 1 + (randomizeIds ? 3 : 2) * getSupportedIdByteLength()) {
-                throw new IllegalArgumentException("unexpected message id length " + bb.remaining());
-            }
-
-            byte[] entropyData = null;
-            byte[] cipherText = null;
-            byte[] message = null;
-            byte version = bb.get();
-            try {
-                entropyData = getEntropyBytes(getSupportedIdByteLength());
-                if (randomizeIds) {
-                    bb.get(entropyData);
-                }
-
-                cipherText = new byte[bb.remaining()];
-                bb.get(cipherText);
-
-                final byte[] currentSecretKey = checkAndGetCurrentKey(version, cipherText);
-
-                try {
-                    SecretKey secretKey = new SecretKeySpec(Bytes.from(currentSecretKey, 0, 16).array(), "AES");
-                    Cipher c = getCipher();
-                    c.init(Cipher.DECRYPT_MODE, secretKey);
-                    message = c.doFinal(cipherText);
-                } catch (Exception e) {
-                    throw new IllegalStateException(e);
-                }
-
-                if (!Bytes.from(message, 0, getSupportedIdByteLength()).equalsConstantTime(entropyData)) {
-                    throw new IdMaskSecurityException("internal reference entropy does not match, probably forgery attempt or incorrect key", IdMaskSecurityException.Reason.AUTH_TAG_DOES_NOT_MATCH_OR_INVALID_KEY);
-                }
-
-                return Bytes.from(message, 8, getSupportedIdByteLength()).array();
-
-            } finally {
-                if (autoWipeMemory) {
-                    Bytes.wrapNullSafe(entropyData).mutable().secureWipe();
-                    Bytes.wrapNullSafe(cipherText).mutable().secureWipe();
-                    Bytes.wrapNullSafe(message).mutable().secureWipe();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getCipherAlgorithm() {
-            return ALGORITHM;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected byte engineId() {
-            return ENGINE_ID;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -433,10 +319,15 @@ public interface IdMaskEngine {
      */
     @SuppressWarnings("WeakerAccess")
     final class SixteenByteEngine extends BaseEngine implements IdMaskEngine {
+
         private static final String ALGORITHM = "AES/CBC/NoPadding";
+
         private static final String HMAC_ALGORITHM = "HmacSHA256";
+
         private static final int MAC_LENGTH_SHORT = 8;
+
         private static final int MAC_LENGTH_LONG = 16;
+
         private static final int ENGINE_ID = 1;
 
         private final boolean highSecurityMode;
@@ -455,119 +346,13 @@ public interface IdMaskEngine {
         @SuppressWarnings("Duplicates")
         @Override
         public CharSequence mask(byte[] plainId) {
-            Objects.requireNonNull(plainId, "id");
-
-            if (plainId.length != getSupportedIdByteLength()) {
-                throw new IllegalArgumentException(String.format("id length must be exactly %d bytes in length", getSupportedIdByteLength()));
-            }
-
-            byte[] entropy = null;
-            byte[] keys = null;
-            byte[] currentKey = null;
-            byte[] iv;
-            byte[] macKey = null;
-            byte[] encryptedId = null;
-            byte[] mac = null;
-            try {
-                entropy = getEntropyBytes(getSupportedIdByteLength());
-                keys = hkdf.expand(getCurrentIdKey(), entropy, 64);
-
-                currentKey = Bytes.from(keys, 0, 16).array();
-                iv = Bytes.from(keys, 16, 16).array();
-                macKey = Bytes.from(keys, 32, 32).array();
-
-                Cipher cipher = getCipher();
-                cipher.init(Cipher.ENCRYPT_MODE,
-                        new SecretKeySpec(currentKey, "AES"),
-                        new IvParameterSpec(iv));
-                encryptedId = cipher.doFinal(Bytes.from(plainId).xor(entropy).array());
-                byte version = createVersionByte((byte) keyManager.getActiveKeyId(), encryptedId);
-                mac = Bytes.from(macCipherText(macKey, encryptedId, iv, new byte[]{version}), 0, getMacLength()).array();
-
-                ByteBuffer bb = ByteBuffer.allocate(1 + encryptedId.length + mac.length + (randomizeIds ? entropy.length : 0));
-                bb.put(version);
-
-                if (randomizeIds) {
-                    bb.put(entropy);
-                }
-
-                bb.put(encryptedId);
-                bb.put(mac);
-
-                return encoding.encode(bb.array());
-            } catch (Exception e) {
-                throw new IllegalStateException(e);
-            } finally {
-                if (autoWipeMemory) {
-                    Bytes.wrapNullSafe(entropy).mutable().secureWipe();
-                    Bytes.wrapNullSafe(keys).mutable().secureWipe();
-                    Bytes.wrapNullSafe(currentKey).mutable().secureWipe();
-                    Bytes.wrapNullSafe(macKey).mutable().secureWipe();
-                    Bytes.wrapNullSafe(encryptedId).mutable().secureWipe();
-                    Bytes.wrapNullSafe(mac).mutable().secureWipe();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("Duplicates")
         @Override
         public byte[] unmask(CharSequence maskedId) {
-            checkInput(maskedId);
-
-            ByteBuffer bb = ByteBuffer.wrap(encoding.decode(maskedId));
-
-            checkDecodedLength(bb.remaining());
-
-            byte[] entropy;
-            byte[] keys = null;
-            byte[] currentKey = null;
-            byte[] iv = null;
-            byte[] macKey = null;
-            byte[] cipherText = null;
-            byte[] mac = null;
-            byte[] refMac = null;
-            try {
-                byte version = bb.get();
-                entropy = getEntropyBytes(getSupportedIdByteLength());
-                if (randomizeIds) {
-                    bb.get(entropy);
-                }
-                cipherText = new byte[getSupportedIdByteLength()];
-                bb.get(cipherText);
-
-                mac = new byte[getMacLength()];
-                bb.get(mac);
-
-                byte[] currentSecretKey = checkAndGetCurrentKey(version, cipherText);
-
-                keys = hkdf.expand(currentSecretKey, entropy, 64);
-
-                currentKey = Bytes.from(keys, 0, 16).array();
-                iv = Bytes.from(keys, 16, 16).array();
-                macKey = Bytes.from(keys, 32, 32).array();
-
-                refMac = Bytes.from(macCipherText(macKey, cipherText, iv, new byte[]{version}), 0, getMacLength()).array();
-                if (!Bytes.wrap(mac).equalsConstantTime(refMac)) {
-                    throw new IdMaskSecurityException("mac does not match", IdMaskSecurityException.Reason.AUTH_TAG_DOES_NOT_MATCH_OR_INVALID_KEY);
-                }
-                try {
-                    Cipher cipher = getCipher();
-                    cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(currentKey, "AES"), new IvParameterSpec(iv));
-                    return Bytes.wrap(cipher.doFinal(cipherText)).xor(entropy).array();
-                } catch (Exception e) {
-                    throw new IllegalStateException(e);
-                }
-            } finally {
-                if (autoWipeMemory) {
-                    Bytes.wrapNullSafe(cipherText).mutable().secureWipe();
-                    Bytes.wrapNullSafe(mac).mutable().secureWipe();
-                    Bytes.wrapNullSafe(keys).mutable().secureWipe();
-                    Bytes.wrapNullSafe(currentKey).mutable().secureWipe();
-                    Bytes.wrapNullSafe(iv).mutable().secureWipe();
-                    Bytes.wrapNullSafe(macKey).mutable().secureWipe();
-                    Bytes.wrapNullSafe(refMac).mutable().secureWipe();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void checkDecodedLength(int size) {
@@ -583,17 +368,14 @@ public interface IdMaskEngine {
 
         private byte[] macCipherText(byte[] rawEncryptionKey, byte[] cipherText, byte[] iv, byte[] associatedData) {
             SecretKey macKey = createMacKey(rawEncryptionKey);
-
             try {
                 Mac hmac = createHmacInstance();
                 hmac.init(macKey);
                 hmac.update(iv);
                 hmac.update(cipherText);
-
                 if (associatedData != null) {
                     hmac.update(associatedData);
                 }
-
                 return hmac.doFinal();
             } catch (InvalidKeyException e) {
                 // due to key generation in createMacKey(byte[]) this actually can not happen
@@ -627,12 +409,12 @@ public interface IdMaskEngine {
 
         @Override
         protected String getCipherAlgorithm() {
-            return ALGORITHM;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected byte engineId() {
-            return ENGINE_ID;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

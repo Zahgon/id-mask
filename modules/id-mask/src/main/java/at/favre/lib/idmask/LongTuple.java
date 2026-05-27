@@ -8,7 +8,9 @@ import java.util.Objects;
  */
 @SuppressWarnings("WeakerAccess")
 public final class LongTuple {
+
     private final long num1;
+
     private final long num2;
 
     /**
@@ -23,24 +25,20 @@ public final class LongTuple {
     }
 
     public long getNum1() {
-        return num1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getNum2() {
-        return num2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        LongTuple longTuple = (LongTuple) o;
-        return num1 == longTuple.num1 &&
-                num2 == longTuple.num2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(num1, num2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

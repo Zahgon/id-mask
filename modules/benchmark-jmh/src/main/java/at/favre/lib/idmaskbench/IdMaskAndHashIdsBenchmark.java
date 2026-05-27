@@ -7,7 +7,6 @@ import at.favre.lib.idmask.IdMasks;
 import org.hashids.Hashids;
 import org.openjdk.jmh.annotations.*;
 import org.openjdk.jmh.infra.Blackhole;
-
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
@@ -29,7 +28,6 @@ import java.util.concurrent.TimeUnit;
     IdMaskAndHashIdsBenchmark.benchmarkMaskAndUnmask8Byte   avgt    3   4161,346 ±  28,803  ns/op
 
 */
-
 @SuppressWarnings("CheckStyle")
 @State(Scope.Thread)
 @Fork(1)
@@ -41,66 +39,48 @@ public class IdMaskAndHashIdsBenchmark {
 
     @State(Scope.Thread)
     public static class BenchmarkState {
+
         private long id;
+
         private IdMask<Long> idMaskEngine;
+
         private IdMask<byte[]> idMaskEngine16Byte;
+
         private Hashids hashids;
 
         @Setup
         public void setup() {
-            // check that ids are beneath HashIds max supported number
-            do {
-                id = new Random().nextLong();
-            } while (id > Hashids.MAX_NUMBER - (long) Integer.MAX_VALUE);
-
-            idMaskEngine = IdMasks.forLongIds(
-                    Config.builder(Bytes.random(16).array())
-                            .enableCache(false)
-                            .build());
-            idMaskEngine16Byte = IdMasks.for128bitNumbers(
-                    Config.builder(Bytes.random(16).array())
-                            .enableCache(false)
-                            .build());
-            hashids = new Hashids(Bytes.random(16).encodeBase64());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Benchmark
     public void benchmarkIdMask8Byte(BenchmarkState state, Blackhole blackhole) {
-        blackhole.consume(state.idMaskEngine.mask(state.id));
-        state.id++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void benchmarkIdMask16Byte(BenchmarkState state, Blackhole blackhole) {
-        blackhole.consume(state.idMaskEngine16Byte.mask(Bytes.from(0L, state.id).array()));
-        state.id++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void benchmarkHashIdEncode(BenchmarkState state, Blackhole blackhole) {
-        blackhole.consume(state.hashids.encode(state.id));
-        state.id++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void benchmarkMaskAndUnmask8Byte(BenchmarkState state, Blackhole blackhole) {
-        String encoded = state.idMaskEngine.mask(state.id);
-        blackhole.consume(state.idMaskEngine.unmask(encoded));
-        state.id++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void benchmarkMaskAndUnmask16Byte(BenchmarkState state, Blackhole blackhole) {
-        String encoded = state.idMaskEngine16Byte.mask(Bytes.from(0L, state.id).array());
-        blackhole.consume(state.idMaskEngine16Byte.unmask(encoded));
-        state.id++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void benchmarkHashIdEncodeDecode(BenchmarkState state, Blackhole blackhole) {
-        String encoded = state.hashids.encode(state.id);
-        blackhole.consume(state.hashids.decode(encoded));
-        state.id++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package at.favre.lib.idmask;
 
 import com.google.auto.value.AutoValue;
 import org.jetbrains.annotations.Nullable;
-
 import java.security.Provider;
 import java.security.SecureRandom;
 
@@ -92,16 +91,7 @@ public abstract class Config {
      * @return builder
      */
     public static Builder builder(KeyManager keyManager) {
-        return new AutoValue_Config.Builder()
-                .keyManager(keyManager)
-                .encoding(new ByteToTextEncoding.Base64Url())
-                .highSecurityMode(false)
-                .randomizedIds(false)
-                .securityProvider(null)
-                .cacheImpl(new Cache.SimpleLruMemCache())
-                .enableCache(true)
-                .autoWipeMemory(false)
-                .secureRandom(new SecureRandom());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +101,7 @@ public abstract class Config {
      * @return builder
      */
     public static Builder builder(byte[] key) {
-        return builder(KeyManager.Factory.with(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

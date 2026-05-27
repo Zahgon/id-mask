@@ -7,7 +7,6 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
-
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.UUID;
@@ -64,6 +63,7 @@ import java.util.UUID;
  */
 @SuppressWarnings("WeakerAccess")
 public final class IdMaskJackson {
+
     private IdMaskJackson() {
     }
 
@@ -71,6 +71,7 @@ public final class IdMaskJackson {
      * Used to serialize long to string
      */
     public static class LongSerializer extends Serializer<Long> {
+
         public LongSerializer(IdMask<Long> idMask) {
             super(idMask, Long.class);
         }
@@ -80,6 +81,7 @@ public final class IdMaskJackson {
      * Used to serialize {@link UUID} to string
      */
     public static class UuidSerializer extends Serializer<UUID> {
+
         public UuidSerializer(IdMask<UUID> idMask) {
             super(idMask, UUID.class);
         }
@@ -89,6 +91,7 @@ public final class IdMaskJackson {
      * Used to serialize {@link BigInteger} to string
      */
     public static class BigIntegerSerializer extends Serializer<BigInteger> {
+
         public BigIntegerSerializer(IdMask<BigInteger> idMask) {
             super(idMask, BigInteger.class);
         }
@@ -99,6 +102,7 @@ public final class IdMaskJackson {
      * @param <T> type to serialize
      */
     public abstract static class Serializer<T> extends StdSerializer<T> {
+
         private final IdMask<T> idMask;
 
         protected Serializer(IdMask<T> idMask, Class<T> clazz) {
@@ -108,8 +112,7 @@ public final class IdMaskJackson {
 
         @Override
         public void serialize(T aValue, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
-            String maskedId = idMask.mask(aValue);
-            jsonGenerator.writeString(maskedId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -117,6 +120,7 @@ public final class IdMaskJackson {
      * Used to deserialize string to long
      */
     public static class LongDeserializer extends Deserializer<Long> {
+
         public LongDeserializer(IdMask<Long> idMask) {
             super(idMask, Long.class);
         }
@@ -126,6 +130,7 @@ public final class IdMaskJackson {
      * Used to deserialize string to {@link UUID}
      */
     public static class UuidDeserializer extends Deserializer<UUID> {
+
         public UuidDeserializer(IdMask<UUID> idMask) {
             super(idMask, UUID.class);
         }
@@ -135,6 +140,7 @@ public final class IdMaskJackson {
      * Used to deserialize string to {@link BigInteger}
      */
     public static class BigIntegerDeserializer extends Deserializer<BigInteger> {
+
         public BigIntegerDeserializer(IdMask<BigInteger> idMask) {
             super(idMask, BigInteger.class);
         }
@@ -145,6 +151,7 @@ public final class IdMaskJackson {
      * @param <T> type to serialize
      */
     public abstract static class Deserializer<T> extends StdDeserializer<T> {
+
         private final IdMask<T> idMask;
 
         protected Deserializer(IdMask<T> idMask, Class<T> vc) {
@@ -154,7 +161,7 @@ public final class IdMaskJackson {
 
         @Override
         public T deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
-            return idMask.unmask(jp.getValueAsString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

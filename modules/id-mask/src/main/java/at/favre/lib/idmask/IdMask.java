@@ -1,7 +1,6 @@
 package at.favre.lib.idmask;
 
 import at.favre.lib.bytes.Bytes;
-
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.util.UUID;
@@ -42,7 +41,9 @@ public interface IdMask<T> {
      * Base implementation
      */
     abstract class BaseIdMask {
+
         private final IdMaskEngine engine;
+
         private final Config config;
 
         BaseIdMask(IdMaskEngine engine, Config config) {
@@ -51,37 +52,11 @@ public interface IdMask<T> {
         }
 
         String _encode(byte[] id) {
-            String encoded;
-            if (config.enableCache() && !config.randomizedIds()) {
-                if ((encoded = config.cacheImpl().getEncoded(id)) != null) {
-                    return encoded;
-                }
-            }
-
-            encoded = engine.mask(id).toString();
-
-            if (config.enableCache()) {
-                config.cacheImpl().cache(id, encoded);
-            }
-
-            return encoded;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         byte[] _decode(String encoded) {
-            byte[] raw;
-            if (config.enableCache() && !config.randomizedIds()) {
-                if ((raw = config.cacheImpl().getBytes(encoded)) != null) {
-                    return Bytes.wrap(raw).copy().array();
-                }
-            }
-
-            raw = engine.unmask(encoded);
-
-            if (config.enableCache()) {
-                config.cacheImpl().cache(raw, encoded);
-            }
-
-            return raw;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -91,19 +66,17 @@ public interface IdMask<T> {
     final class LongIdMask extends BaseIdMask implements IdMask<Long> {
 
         LongIdMask(Config config) {
-            super(new IdMaskEngine.EightByteEncryptionEngine(config.keyManager(), config.securityProvider(),
-                    config.secureRandom(), config.encoding(), config.randomizedIds(), config.autoWipeMemory()), config);
+            super(new IdMaskEngine.EightByteEncryptionEngine(config.keyManager(), config.securityProvider(), config.secureRandom(), config.encoding(), config.randomizedIds(), config.autoWipeMemory()), config);
         }
 
         @Override
         public String mask(Long id) {
-            return _encode(Bytes.from(id).array());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Long unmask(String encoded) {
-            byte[] out = _decode(encoded);
-            return Bytes.wrap(out).toLong();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -113,19 +86,17 @@ public interface IdMask<T> {
     final class LongIdTupleMask extends BaseIdMask implements IdMask<LongTuple> {
 
         LongIdTupleMask(Config config) {
-            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(),
-                    config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
+            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(), config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
         }
 
         @Override
         public String mask(LongTuple id) {
-            return _encode(Bytes.from(id.getNum1(), id.getNum2()).array());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public LongTuple unmask(String encoded) {
-            Bytes out = Bytes.wrap(_decode(encoded));
-            return new LongTuple(out.longAt(0), out.longAt(8));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -138,19 +109,17 @@ public interface IdMask<T> {
     final class UuidMask extends BaseIdMask implements IdMask<UUID> {
 
         UuidMask(Config config) {
-            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(),
-                    config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
+            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(), config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
         }
 
         @Override
         public String mask(UUID id) {
-            return _encode(Bytes.from(id).array());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public UUID unmask(String encoded) {
-            byte[] out = _decode(encoded);
-            return Bytes.wrap(out).toUUID();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -161,18 +130,17 @@ public interface IdMask<T> {
     final class ByteArray128bitMask extends BaseIdMask implements IdMask<byte[]> {
 
         ByteArray128bitMask(Config config) {
-            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(),
-                    config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
+            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(), config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
         }
 
         @Override
         public String mask(byte[] id) {
-            return _encode(Bytes.from(id).array());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] unmask(String encoded) {
-            return _decode(encoded);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -180,35 +148,21 @@ public interface IdMask<T> {
      * Implementation which handles a big integer up to 15 byte two complements representation
      */
     final class BigIntegerIdMask extends BaseIdMask implements IdMask<BigInteger> {
+
         private static final int SUPPORTED_LENGTH = 15;
 
         BigIntegerIdMask(Config config) {
-            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(),
-                    config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
+            super(new IdMaskEngine.SixteenByteEngine(config.keyManager(), config.highSecurityMode(), config.encoding(), config.secureRandom(), config.securityProvider(), config.randomizedIds(), config.autoWipeMemory()), config);
         }
 
         @Override
         public String mask(BigInteger id) {
-            Bytes bytes = Bytes.from(id);
-            if (bytes.length() > SUPPORTED_LENGTH) {
-                throw new IllegalArgumentException("biginteger only support up to " + SUPPORTED_LENGTH + " byte two-complements representation");
-            }
-
-            ByteBuffer bb = ByteBuffer.allocate(SUPPORTED_LENGTH + 1);
-            bb.put((byte) bytes.length());
-            bb.put(bytes.resize(SUPPORTED_LENGTH).array());
-
-            return _encode(bb.array());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BigInteger unmask(String encoded) {
-            ByteBuffer bb = ByteBuffer.wrap(_decode(encoded));
-            int length = bb.get();
-            byte[] number = new byte[bb.remaining()];
-            bb.get(number);
-            return Bytes.wrap(number).resize(length).toBigInteger();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }
